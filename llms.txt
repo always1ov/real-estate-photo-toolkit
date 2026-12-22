@@ -1,0 +1,13 @@
+# MLS Photo Toolkit
+
+> Free open browser tool to verify MLS and Zillow photo resolution, 3:2 aspect ratio, and file size—plus twilight, staging, and declutter guides.
+
+## Pages
+- [Interactive Tool](https://always1ov.github.io/real-estate-photo-toolkit/): MLS Real Estate Photo Spec Checker & Open Listing Toolkit
+- [MLS Size Specs](https://always1ov.github.io/real-estate-photo-toolkit/mls-image-size-specs/): Complete dimension, aspect ratio, color profile, and file size reference table for every major US real estate and rental portal.
+- [Twilight Workflow](https://always1ov.github.io/real-estate-photo-toolkit/real-estate-twilight-workflow/): Turn daytime exterior captures into balanced blue-hour twilight covers cleanly without evening reshoot logistics.
+- [Staging Ethics](https://always1ov.github.io/real-estate-photo-toolkit/virtual-staging-ethics/): Clear, practical rules separating ethical listing marketing (twilight, staging, declutter) from deceptive property misrepresentation.
+- [Prep Checklist](https://always1ov.github.io/real-estate-photo-toolkit/listing-photo-prep-checklist/): Master homeowner preparation checklist covering curb appeal, lighting bulbs, kitchen counters, bedrooms, and bathroom staging.
+
+## Full AI Photo Workbench
+- https://daytoduskai.com/

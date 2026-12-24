@@ -14,7 +14,7 @@
 - Zillow recommends 2048 x 1536 px (4:3), minimum 1024 x 768 px, upload cap 25 MB.
 
 ## Full AI Photo Workbench (DayToDuskAI)
-- [Day-to-dusk twilight conversion](https://daytoduskai.com/)
+- [Day-to-dusk twilight conversion](https://daytoduskai.com/day-to-dusk)
 - [AI virtual staging](https://daytoduskai.com/virtual-staging)
 - [AI room declutter](https://daytoduskai.com/declutter-room)
 - [AI virtual destaging](https://daytoduskai.com/virtual-destaging)

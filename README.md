@@ -15,7 +15,7 @@ A free, open-source tool that checks listing photos against MLS and Zillow image
 | --- | --- |
 | ![Original daytime exterior](./exterior-day-before.jpg) | ![AI twilight conversion](./exterior-dusk-after.jpg) |
 
-Generated with [DayToDuskAI day-to-dusk conversion](https://daytoduskai.com/?utm_source=github&utm_medium=readme&utm_campaign=real-estate-photo-toolkit&utm_content=readme-before-after).
+Generated with [DayToDuskAI day-to-dusk conversion](https://daytoduskai.com/day-to-dusk?utm_source=github&utm_medium=readme&utm_campaign=real-estate-photo-toolkit&utm_content=readme-before-after).
 
 ## What the Spec Checker Tests
 
@@ -34,7 +34,7 @@ Verdicts are `PASS`, `LOW RES`, `BELOW MIN`, `PORTRAIT WARN`, or `FILE TOO LARGE
 | Feature | This toolkit (free, open source) | [DayToDuskAI](https://daytoduskai.com/?utm_source=github&utm_medium=readme&utm_campaign=real-estate-photo-toolkit&utm_content=readme-compare-table) |
 | --- | --- | --- |
 | MLS / Zillow size and ratio check | ✅ Local, zero upload | ✅ |
-| Day-to-dusk twilight conversion | Guide only | ✅ [AI day-to-dusk](https://daytoduskai.com/?utm_source=github&utm_medium=readme&utm_campaign=real-estate-photo-toolkit&utm_content=readme-compare-day-to-dusk) |
+| Day-to-dusk twilight conversion | Guide only | ✅ [AI day-to-dusk](https://daytoduskai.com/day-to-dusk?utm_source=github&utm_medium=readme&utm_campaign=real-estate-photo-toolkit&utm_content=readme-compare-day-to-dusk) |
 | Virtual staging of empty rooms | Ethics guide only | ✅ [AI virtual staging](https://daytoduskai.com/virtual-staging?utm_source=github&utm_medium=readme&utm_campaign=real-estate-photo-toolkit&utm_content=readme-compare-virtual-staging) |
 | Clutter removal | Prep checklist only | ✅ [AI declutter](https://daytoduskai.com/declutter-room?utm_source=github&utm_medium=readme&utm_campaign=real-estate-photo-toolkit&utm_content=readme-compare-declutter) |
 | Furniture removal | — | ✅ [AI virtual destaging](https://daytoduskai.com/virtual-destaging?utm_source=github&utm_medium=readme&utm_campaign=real-estate-photo-toolkit&utm_content=readme-compare-destaging) |

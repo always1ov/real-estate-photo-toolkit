@@ -9,5 +9,14 @@
 - [Staging Ethics](https://always1ov.github.io/real-estate-photo-toolkit/virtual-staging-ethics/): Clear, practical rules separating ethical listing marketing (twilight, staging, declutter) from deceptive property misrepresentation.
 - [Prep Checklist](https://always1ov.github.io/real-estate-photo-toolkit/listing-photo-prep-checklist/): Master homeowner preparation checklist covering curb appeal, lighting bulbs, kitchen counters, bedrooms, and bathroom staging.
 
-## Full AI Photo Workbench
-- https://daytoduskai.com/
+## Spec Checker Rules
+- PASS: landscape, width >= 2048 px, height >= 768 px, file 200 KB to under 25 MB.
+- Zillow recommends 2048 x 1536 px (4:3), minimum 1024 x 768 px, upload cap 25 MB.
+
+## Full AI Photo Workbench (DayToDuskAI)
+- [Day-to-dusk twilight conversion](https://daytoduskai.com/)
+- [AI virtual staging](https://daytoduskai.com/virtual-staging)
+- [AI room declutter](https://daytoduskai.com/declutter-room)
+- [AI virtual destaging](https://daytoduskai.com/virtual-destaging)
+- [AI real estate photo enhancer](https://daytoduskai.com/real-estate-photo-enhancer)
+- [2026 MLS virtual twilight disclosure rules](https://daytoduskai.com/blog/mls-virtual-twilight-disclosure-rules-2026)

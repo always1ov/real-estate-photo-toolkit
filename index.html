@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Free open browser tool to verify MLS and Zillow photo resolution, 3:2 aspect ratio, and file size—plus twilight, staging, and declutter guides." />
   <meta name="twitter:image" content="https://always1ov.github.io/real-estate-photo-toolkit/og-cover.png" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MLS Photo Toolkit", "url": "https://always1ov.github.io/real-estate-photo-toolkit/", "applicationCategory": "PhotographyApplication", "operatingSystem": "Web", "description": "Free open browser tool to verify MLS and Zillow photo resolution, 3:2 aspect ratio, and file size—plus twilight, staging, and declutter guides.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this photo spec checker upload my images anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reads pixel width, height, and file size 100% locally in your browser via JavaScript."}}, {"@type": "Question", "name": "What is the ideal image size for MLS and Zillow in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Export horizontal 3:2 JPEGs at 2048 × 1365 px up to 3000 × 2000 px in sRGB color profile, kept under 8 MB per photo."}}, {"@type": "Question", "name": "Why should exterior cover photos always be horizontal?", "acceptedAnswer": {"@type": "Answer", "text": "All major property search grids use landscape 3:2 or 16:9 thumbnails; vertical cover photos lose up to half the image height to automatic center cropping."}}, {"@type": "Question", "name": "Where can I run AI twilight conversion, staging, or decluttering?", "acceptedAnswer": {"@type": "Answer", "text": "You can process real listing photos in 15 seconds on DayToDuskAI with 2 free welcome credits and pay-as-you-go credit packs."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this photo spec checker upload my images anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reads pixel width, height, and file size 100% locally in your browser via JavaScript."}}, {"@type": "Question", "name": "What is the ideal image size for MLS and Zillow in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Export horizontal sRGB JPEGs at least 2048 px wide: 2048 × 1536 px (4:3) matches Zillow's recommended display size, and 2048 × 1365 px or 3000 × 2000 px (3:2) suits most MLS boards. Keep each file between 200 KB and 10 MB; Zillow rejects files of 25 MB or more."}}, {"@type": "Question", "name": "Why should exterior cover photos always be horizontal?", "acceptedAnswer": {"@type": "Answer", "text": "All major property search grids use landscape 3:2 or 16:9 thumbnails; vertical cover photos lose up to half the image height to automatic center cropping."}}, {"@type": "Question", "name": "Why does the checker use 2048 px as the PASS line?", "acceptedAnswer": {"@type": "Answer", "text": "Zillow recommends 2048 × 1536 px and most MLS boards display photos up to about 2048 px on the long edge, so a 2048 px wide export is the smallest size that stays sharp everywhere. Photos between 1024 px and 2047 px still upload but show as LOW RES here; anything under 1024 × 768 px is below Zillow's minimum."}}, {"@type": "Question", "name": "Where can I run AI twilight conversion, staging, or decluttering?", "acceptedAnswer": {"@type": "Answer", "text": "You can process real listing photos in 15 seconds on DayToDuskAI with 2 free welcome credits and pay-as-you-go credit packs."}}]}</script>
   <style>
     :root {
       --bg: #F8FAFC; --surface: #FFFFFF; --card: #F1F5F9;
@@ -75,6 +75,8 @@
     .check-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); font-size: 14px; cursor: pointer; }
     .check-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); }
     .score-box { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); margin-bottom: 14px; }
+    .result-cta { border: 1px solid var(--accent); border-radius: 12px; padding: 14px; background: var(--card); }
+    .result-cta p { margin: 0 0 10px; font-size: 14px; color: var(--text); }
     .score-num { font-size: 28px; font-weight: 800; color: var(--accent); white-space: nowrap; }
     .compare-section { margin: 16px 0 42px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
     .compare-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
@@ -126,7 +128,7 @@
         <span>MLS Photo Toolkit</span>
       </a>
       <nav class="nav-links" aria-label="Site guides"><a href="./" class="active">Tool</a><a href="./mls-image-size-specs/" class="">MLS Size Specs</a><a href="./real-estate-twilight-workflow/" class="">Twilight Workflow</a><a href="./virtual-staging-ethics/" class="">Staging Ethics</a><a href="./listing-photo-prep-checklist/" class="">Prep Checklist</a></nav>
-      <a class="nav-cta" href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit">Open Full AI Studio</a>
+      <a class="nav-cta" href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-nav-cta">Open Full AI Studio</a>
     </div>
   </header>
   <main class="wrap">
@@ -140,34 +142,35 @@
       <div class="tool-grid">
         <div class="panel">
           <div class="panel-head"><h2>1. MLS &amp; Zillow Photo Spec Checker</h2><span class="pill">Zero Upload · Local</span></div>
-          <p class="sub">Drop or select any listing photo on your computer to inspect exact pixel width, aspect ratio (3:2 / 16:9), orientation, and file size before MLS upload.</p>
+          <p class="sub">Select any listing photo to check pixel size, aspect ratio (3:2 / 4:3 / 16:9), orientation, and file size against the 2048 px MLS &amp; Zillow standard before you upload.</p>
           <div class="controls-row">
             <label class="file-btn">Select Listing Photo<input id="sp-file" type="file" accept="image/*" hidden /></label>
-            <button type="button" class="ghost-btn" id="sp-sample">Check Built-In Sample</button>
+            <button type="button" class="ghost-btn" id="sp-sample">Check Built-In Sample (2048 × 1536)</button>
           </div>
           <div class="metrics">
-            <div class="metric"><span>Dimensions</span><strong id="spm-dim">1600 × 1067</strong></div>
-            <div class="metric"><span>Aspect Ratio</span><strong id="spm-ratio">3:2 (1.50)</strong></div>
-            <div class="metric hi"><span>MLS Cover Verdict</span><strong id="spm-verdict">PASS</strong></div>
+            <div class="metric"><span>Dimensions</span><strong id="spm-dim">—</strong></div>
+            <div class="metric"><span>Aspect Ratio</span><strong id="spm-ratio">—</strong></div>
+            <div class="metric hi"><span>MLS Cover Verdict</span><strong id="spm-verdict">—</strong></div>
           </div>
-          <p class="saving-note" id="spm-detail">Landscape 3:2 framing fits Zillow, Realtor.com, and Bright MLS cover thumbnails without awkward cropping.</p>
+          <p class="saving-note" id="spm-detail">PASS = landscape, at least 2048 px wide, at least 768 px tall, and 200 KB–25 MB. Select a photo or run the built-in 2048 × 1536 sample.</p>
+          <div class="result-cta" id="spm-cta-box"><p id="spm-cta-text">Photo passes the spec check? Turn the daytime exterior into a twilight cover in about 15 seconds.</p><a class="cta-btn" id="spm-cta" href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=checker-result-day-to-dusk">Try AI Day-to-Dusk on DayToDuskAI →</a></div>
         </div>
         <div class="panel">
           <div class="panel-head"><h2>2. Portal Dimension Quick Reference</h2><span class="pill">2026 Specs</span></div>
           <p class="sub">Standard horizontal export targets that keep edges crisp across national syndication feeds:</p>
           <div class="check-list">
-            <div class="check-row"><span><strong>Zillow / Trulia:</strong> 2048 × 1536 px or 3000 × 2000 px (3:2 landscape, &lt;10 MB JPEG)</span></div>
-            <div class="check-row"><span><strong>MLS (Matrix / Flexmls / Bright):</strong> 2048 px wide minimum, horizontal only for primary hero</span></div>
-            <div class="check-row"><span><strong>Airbnb / VRBO:</strong> 2500 × 1667 px (3:2), sRGB color space, bright balanced windows</span></div>
+            <div class="check-row"><span><strong>Zillow:</strong> 2048 × 1536 px recommended (4:3 landscape), 1024 × 768 px minimum, under 25 MB. Larger photos are scaled down to fit 2048 × 1536.</span></div>
+            <div class="check-row"><span><strong>MLS (Matrix / Flexmls / Bright):</strong> limits vary by board. Export 2048 px wide or more and use a horizontal photo as the primary cover.</span></div>
+            <div class="check-row"><span><strong>Airbnb / VRBO:</strong> 2048 px wide or more (3:2 or 4:3 landscape), sRGB color space, with balanced window exposure.</span></div>
           </div>
-          <div style="margin-top:16px"><a class="cta-btn" href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit">Edit Listing Photos with AI on DayToDuskAI →</a></div>
+          <div style="margin-top:16px"><a class="cta-btn" href="https://daytoduskai.com/real-estate-photo-enhancer?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-quickref-enhancer">Upscale &amp; Enhance Undersized Photos with AI →</a></div>
         </div>
       </div>
     </section>
     <section class="compare-section" aria-label="Before and After Listing Photo Comparison">
       <div class="compare-head">
         <h2>Real Before &amp; After AI Result</h2>
-        <span class="sub" style="margin:0">Drag slider to inspect architectural fidelity · Full AI engine on <a href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit">DayToDuskAI real estate AI photo editor</a></span>
+        <span class="sub" style="margin:0">Drag slider to inspect architectural fidelity · Full AI engine on <a href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-compare-day-to-dusk">DayToDuskAI day-to-dusk converter</a></span>
       </div>
       <div class="ba-stage">
         <img src="./exterior-day-before.jpg" alt="Original Exterior Upload" loading="lazy" />
@@ -176,6 +179,33 @@
         <span class="ba-tag right">Enhanced Twilight Cover</span>
       </div>
       <input class="ba-range" id="ba-slider" type="range" min="0" max="100" value="50" aria-label="Compare before and after photo" />
+    </section>
+    <section class="cluster-nav" aria-label="AI Listing Photo Tools">
+      <h2>Pick the Right AI Fix for Each Listing Photo</h2>
+      <div class="cluster-grid"><a class="cluster-card" href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-tools-day-to-dusk">
+          <strong>AI Day-to-Dusk Twilight Conversion</strong>
+          <span>Turn a daytime exterior into a blue-hour twilight cover photo with warm window glow, without an evening reshoot.</span>
+        </a>
+<a class="cluster-card" href="https://daytoduskai.com/virtual-staging?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-tools-virtual-staging">
+          <strong>AI Virtual Staging for Empty Rooms</strong>
+          <span>Furnish vacant living rooms and bedrooms in a chosen style while walls, windows, and floors stay exactly as built.</span>
+        </a>
+<a class="cluster-card" href="https://daytoduskai.com/declutter-room?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-tools-declutter">
+          <strong>AI Room Declutter</strong>
+          <span>Remove countertop clutter, toys, cords, and personal items the seller forgot to put away before the shoot.</span>
+        </a>
+<a class="cluster-card" href="https://daytoduskai.com/virtual-destaging?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-tools-destaging">
+          <strong>AI Virtual Destaging</strong>
+          <span>Empty out dated or tenant-occupied furniture to show the bare room, ready for restaging or buyer imagination.</span>
+        </a>
+<a class="cluster-card" href="https://daytoduskai.com/real-estate-photo-enhancer?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-tools-enhancer">
+          <strong>AI Real Estate Photo Enhancer</strong>
+          <span>Fix dark interiors, blown windows, and soft phone photos that fail the 2048 px check above.</span>
+        </a>
+<a class="cluster-card" href="https://daytoduskai.com/blog/mls-virtual-twilight-disclosure-rules-2026?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-tools-disclosure-rules">
+          <strong>2026 MLS Virtual Twilight Disclosure Rules</strong>
+          <span>What your MLS requires when you publish AI twilight or virtually staged photos, and how to word the caption.</span>
+        </a></div>
     </section>
     <section class="cluster-nav" aria-label="In-Depth Guides">
       <h2>Deep-Dive Playbooks &amp; Checklists</h2>
@@ -200,44 +230,92 @@
     <section class="faq-section" aria-label="Frequently Asked Questions">
       <h2>Frequently Asked Questions</h2>
       <details class="faq-item"><summary>Does this photo spec checker upload my images anywhere?</summary><p>No. It reads pixel width, height, and file size 100% locally in your browser via JavaScript.</p></details>
-<details class="faq-item"><summary>What is the ideal image size for MLS and Zillow in 2026?</summary><p>Export horizontal 3:2 JPEGs at 2048 × 1365 px up to 3000 × 2000 px in sRGB color profile, kept under 8 MB per photo.</p></details>
+<details class="faq-item"><summary>What is the ideal image size for MLS and Zillow in 2026?</summary><p>Export horizontal sRGB JPEGs at least 2048 px wide: 2048 × 1536 px (4:3) matches Zillow's recommended display size, and 2048 × 1365 px or 3000 × 2000 px (3:2) suits most MLS boards. Keep each file between 200 KB and 10 MB; Zillow rejects files of 25 MB or more.</p></details>
 <details class="faq-item"><summary>Why should exterior cover photos always be horizontal?</summary><p>All major property search grids use landscape 3:2 or 16:9 thumbnails; vertical cover photos lose up to half the image height to automatic center cropping.</p></details>
+<details class="faq-item"><summary>Why does the checker use 2048 px as the PASS line?</summary><p>Zillow recommends 2048 × 1536 px and most MLS boards display photos up to about 2048 px on the long edge, so a 2048 px wide export is the smallest size that stays sharp everywhere. Photos between 1024 px and 2047 px still upload but show as LOW RES here; anything under 1024 × 768 px is below Zillow's minimum.</p></details>
 <details class="faq-item"><summary>Where can I run AI twilight conversion, staging, or decluttering?</summary><p>You can process real listing photos in 15 seconds on DayToDuskAI with 2 free welcome credits and pay-as-you-go credit packs.</p></details>
     </section>
   </main>
   <footer>
     <div class="wrap foot-inner">
       <span>© 2026 MLS Photo Toolkit · Independent Real Estate Listing Photo Resource</span>
-      <span>Full neural photo editing: <a href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit">DayToDuskAI real estate AI photo editor</a> · <a href="https://daytoduskai.com/virtual-staging">MLS AI virtual staging studio</a></span>
+      <span>Full AI photo editing: <a href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-footer-day-to-dusk">DayToDuskAI day-to-dusk editor</a> · <a href="https://daytoduskai.com/virtual-staging?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-footer-virtual-staging">AI virtual staging</a> · <a href="https://daytoduskai.com/real-estate-photo-enhancer?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=home-footer-enhancer">AI photo enhancer</a></span>
     </div>
   </footer>
   <script>(() => { const s = document.getElementById('ba-slider'), a = document.getElementById('ba-after'); s.addEventListener('input', () => { a.style.clipPath = `inset(0 0 0 ${100 - Number(s.value)}%)`; }); })();</script>
   <script>
 (() => {
+  const SPEC = { passWidth: 2048, minWidth: 1024, minHeight: 768, minKb: 200, maxKb: 25 * 1024 };
+  const UTM = 'utm_source=satellite&utm_medium=github-pages&utm_campaign=real-estate-photo-toolkit&utm_content=';
+  const CTAS = {
+    pass: { path: '/', content: 'checker-result-day-to-dusk', label: 'Try AI Day-to-Dusk on DayToDuskAI →', text: 'Photo passes the spec check? Turn the daytime exterior into a twilight cover in about 15 seconds.' },
+    lowres: { path: '/real-estate-photo-enhancer', content: 'checker-result-enhancer', label: 'Enhance This Photo with AI →', text: 'Under 2048 px or under 200 KB? Run it through the AI photo enhancer before it gets soft on Zillow and MLS.' },
+    portrait: { path: '/real-estate-photo-enhancer', content: 'checker-result-portrait', label: 'Fix Listing Photos with AI →', text: 'Vertical covers get center-cropped in search grids. Reshoot horizontally, then polish the result with the AI enhancer.' },
+    toobig: { path: '/real-estate-photo-enhancer', content: 'checker-result-oversize', label: 'Optimize Listing Photos with AI →', text: 'Files of 25 MB or more are rejected by Zillow. Export a JPEG at quality 80–85 to get it to 1–5 MB.' }
+  };
+  function ratioLabel(r) {
+    const flip = r < 1;
+    const x = flip ? 1 / r : r;
+    const pair = Math.abs(x - 1.5) < 0.05 ? [3, 2] : Math.abs(x - 4 / 3) < 0.05 ? [4, 3] : Math.abs(x - 16 / 9) < 0.05 ? [16, 9] : null;
+    if (!pair) return 'Custom';
+    return flip ? pair[1] + ':' + pair[0] : pair[0] + ':' + pair[1];
+  }
+  function setCta(key) {
+    const c = CTAS[key];
+    const a = document.getElementById('spm-cta');
+    a.href = 'https://daytoduskai.com' + c.path + '?' + UTM + c.content;
+    a.textContent = c.label;
+    document.getElementById('spm-cta-text').textContent = c.text;
+  }
   function evalImg(w, h, sizeKb) {
-    const ratio = (w / h).toFixed(2);
+    const r = w / h;
     const isLandscape = w > h;
-    const goodRes = w >= 1600;
-    const verdict = isLandscape && goodRes ? 'PASS' : !isLandscape ? 'PORTRAIT WARN' : 'LOW RES';
+    const belowMin = w < SPEC.minWidth || h < SPEC.minHeight;
+    const hd = w >= SPEC.passWidth && h >= SPEC.minHeight;
+    const tooBig = sizeKb != null && sizeKb >= SPEC.maxKb;
+    const tooSmallFile = sizeKb != null && sizeKb < SPEC.minKb;
+    let verdict, key;
+    if (!isLandscape) { verdict = 'PORTRAIT WARN'; key = 'portrait'; }
+    else if (tooBig) { verdict = 'FILE TOO LARGE'; key = 'toobig'; }
+    else if (belowMin) { verdict = 'BELOW MIN'; key = 'lowres'; }
+    else if (!hd || tooSmallFile) { verdict = 'LOW RES'; key = 'lowres'; }
+    else { verdict = 'PASS'; key = 'pass'; }
+    const notes = [];
+    notes.push(isLandscape ? 'Landscape framing fits MLS & Zillow horizontal cover cards.' : 'Portrait framing gets heavily cropped in MLS hero thumbnails, so shoot horizontally.');
+    if (belowMin) notes.push('Below Zillow\'s 1024 × 768 px minimum, so it may be rejected or look blurry.');
+    else if (!hd) notes.push('Under the 2048 px wide target, so it will look soft on large screens. Export at 2048 px wide or more.');
+    else notes.push('At least 2048 px wide, sharp on desktop portals.');
+    if (sizeKb != null) {
+      const size = sizeKb >= 1024 ? (sizeKb / 1024).toFixed(1) + ' MB' : sizeKb + ' KB';
+      if (tooBig) notes.push('File is ' + size + ', and Zillow rejects 25 MB or more.');
+      else if (tooSmallFile) notes.push('File is only ' + size + ', and Zillow warns on files under 200 KB because of heavy compression.');
+      else notes.push('File size ' + size + ' is within the 200 KB–25 MB range.');
+    }
     document.getElementById('spm-dim').textContent = w + ' × ' + h;
-    document.getElementById('spm-ratio').textContent = (Math.abs(w/h - 1.5) < 0.08 ? '3:2' : Math.abs(w/h - 1.77) < 0.08 ? '16:9' : Math.abs(w/h - 1.33) < 0.08 ? '4:3' : 'Custom') + ' (' + ratio + ')';
+    document.getElementById('spm-ratio').textContent = ratioLabel(r) + ' (' + r.toFixed(2) + ')';
     document.getElementById('spm-verdict').textContent = verdict;
-    document.getElementById('spm-detail').textContent =
-      (isLandscape ? 'Landscape framing fits MLS & Zillow horizontal cover cards. ' : 'Portrait framing gets cropped heavily in MLS hero thumbnails — shoot horizontally. ') +
-      (goodRes ? 'Resolution is sharp for desktop portals' : 'Under 1600px wide — export higher resolution') +
-      (sizeKb ? ` (${sizeKb} KB).` : '.');
+    document.getElementById('spm-detail').textContent = notes.join(' ');
+    setCta(key);
+  }
+  function load(src, sizeKb, done) {
+    const img = new Image();
+    img.onload = () => { evalImg(img.naturalWidth, img.naturalHeight, sizeKb); if (done) done(); };
+    img.src = src;
   }
   document.getElementById('sp-file').addEventListener('change', e => {
     const f = e.target.files?.[0]; if (!f) return;
     const url = URL.createObjectURL(f);
-    const img = new Image();
-    img.onload = () => { evalImg(img.naturalWidth, img.naturalHeight, Math.round(f.size/1024)); URL.revokeObjectURL(url); };
-    img.src = url;
+    load(url, Math.round(f.size / 1024), () => URL.revokeObjectURL(url));
   });
-  document.getElementById('sp-sample').addEventListener('click', () => {
-    const img = new Image();
-    img.onload = () => evalImg(img.naturalWidth, img.naturalHeight, 457);
-    img.src = './exterior-day-before.jpg';
+  document.getElementById('sp-sample').addEventListener('click', async () => {
+    const src = './sample-listing-2048x1536.jpg';
+    try {
+      const blob = await (await fetch(src)).blob();
+      const url = URL.createObjectURL(blob);
+      load(url, Math.round(blob.size / 1024), () => URL.revokeObjectURL(url));
+    } catch {
+      load(src, null);
+    }
   });
 })();
 </script>

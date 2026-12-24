@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://always1ov.github.io/real-estate-photo-toolkit/mls-image-size-specs/" />
   <meta property="og:image" content="https://always1ov.github.io/real-estate-photo-toolkit/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2026 MLS, Zillow, Redfin & Airbnb Photo Size Specifications", "description": "Complete dimension, aspect ratio, color profile, and file size reference table for every major US real estate and rental portal.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "MLS Photo Toolkit"}, "publisher": {"@type": "Organization", "name": "MLS Photo Toolkit"}, "mainEntityOfPage": "https://always1ov.github.io/real-estate-photo-toolkit/mls-image-size-specs/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2026 MLS, Zillow, Redfin & Airbnb Photo Size Specifications", "description": "Complete dimension, aspect ratio, color profile, and file size reference table for every major US real estate and rental portal.", "datePublished": "2026-12-22", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "MLS Photo Toolkit", "url": "https://always1ov.github.io/real-estate-photo-toolkit/"}, "publisher": {"@type": "Organization", "name": "MLS Photo Toolkit", "url": "https://always1ov.github.io/real-estate-photo-toolkit/", "logo": {"@type": "ImageObject", "url": "https://always1ov.github.io/real-estate-photo-toolkit/favicon.svg"}}, "mainEntityOfPage": "https://always1ov.github.io/real-estate-photo-toolkit/mls-image-size-specs/", "image": {"@type": "ImageObject", "url": "https://always1ov.github.io/real-estate-photo-toolkit/og-cover.png", "width": 1200, "height": 630}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MLS Photo Toolkit", "item": "https://always1ov.github.io/real-estate-photo-toolkit/"}, {"@type": "ListItem", "position": 2, "name": "MLS Size Specs", "item": "https://always1ov.github.io/real-estate-photo-toolkit/mls-image-size-specs/"}]}</script>
   <style>
     :root {
@@ -105,6 +105,12 @@
     .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; margin-bottom: 10px; }
     .faq-item summary { font-weight: 700; cursor: pointer; font-size: 16px; }
     .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+    .table-wrap { overflow-x: auto; margin: 6px 0 14px; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--card); font-weight: 700; color: var(--text); }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
     footer { border-top: 1px solid var(--border); padding: 26px 0 38px; color: var(--muted); font-size: 14px; }
     .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
     @media (max-width: 640px) {
@@ -123,7 +129,7 @@
         <span>MLS Photo Toolkit</span>
       </a>
       <nav class="nav-links" aria-label="Site guides"><a href="../" class="">Tool</a><a href="../mls-image-size-specs/" class="active">MLS Size Specs</a><a href="../real-estate-twilight-workflow/" class="">Twilight Workflow</a><a href="../virtual-staging-ethics/" class="">Staging Ethics</a><a href="../listing-photo-prep-checklist/" class="">Prep Checklist</a></nav>
-      <a class="nav-cta" href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit">Open Full AI Studio</a>
+      <a class="nav-cta" href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-nav-cta">Open Full AI Studio</a>
     </div>
   </header>
   <main class="wrap">
@@ -134,16 +140,66 @@
       <p class="lead">Export once in one universal master format that looks crisp across every MLS and rental syndication partner.</p>
     </section>
     <section class="guide-grid"><article class="guide-block">
-              <h2>Universal Master Export Setting</h2>
-              <p>Exporting 3000 × 2000 px (3:2 landscape), sRGB color profile, JPEG quality 85% (typically 1.2 MB–3.5 MB) passes every major MLS platform without triggering blurry upscaling or slow timeouts.</p>
-              <ul><li>Zillow / Trulia / HotPads: 2048 × 1536 px or 3000 × 2000 px recommended, max 10 MB.</li><li>Bright MLS / CRMLS / Matrix / Flexmls: Minimum 2048 px wide landscape for HD badges.</li><li>Airbnb &amp; VRBO: 2500 × 1667 px (3:2), horizontal orientation for primary cover grid.</li></ul>
-            </article></section>
+      <h2>The Short Answer: One Master Export That Works Everywhere</h2>
+      <p>Export every listing photo as a horizontal sRGB JPEG that is at least 2048 px wide. For Zillow-first listings, 2048 × 1536 px (4:3) matches the exact box Zillow displays on the Home Details page. For MLS-first listings, 3000 × 2000 px (3:2) gives your board enough pixels to build its own thumbnails and still downsizes cleanly to 2048 px. Use JPEG quality 80–85, which usually lands between 1 MB and 5 MB per file: comfortably above Zillow's 200 KB low-quality warning and far below its 25 MB upload cap.</p>
+      <p>This is the same 2048 px rule our <a href="../">free MLS photo spec checker</a> uses as its PASS line, so anything you export with the settings below will pass the tool on the first try.</p>
+    </article>
+    <article class="guide-block">
+      <h2>2026 Portal Photo Size Comparison Table</h2>
+      <p>Most US listings reach Zillow, Redfin, Realtor.com, and Homes.com through your MLS syndication feed, not direct uploads. That means your MLS board's rules apply first, and the portals display whatever the feed sends. Use the table as a planning reference and confirm the current limits in your own board's photo policy.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Platform</th><th>Recommended size</th><th>Minimum</th><th>Aspect ratio</th><th>File size</th><th>How photos arrive</th></tr></thead>
+        <tbody>
+          <tr><td>Zillow (Home Details)</td><td>2048 × 1536 px</td><td>1024 × 768 px</td><td>4:3 landscape</td><td>200 KB – 25 MB</td><td>MLS feed or direct upload</td></tr>
+          <tr><td>Regional MLS (Matrix, Flexmls, Bright, CRMLS)</td><td>2048 px wide or more</td><td>Varies by board</td><td>3:2 or 4:3 landscape</td><td>Varies by board (often 10–25 MB)</td><td>Agent upload</td></tr>
+          <tr><td>Realtor.com, Redfin, Homes.com</td><td>Same file as your MLS</td><td>Set by MLS feed</td><td>Landscape</td><td>Set by MLS feed</td><td>MLS syndication</td></tr>
+          <tr><td>Airbnb</td><td>2048 px wide or more</td><td>1024 × 683 px</td><td>3:2 landscape</td><td>Under 10 MB is safe</td><td>Host upload</td></tr>
+          <tr><td>Vrbo</td><td>2048 px wide or more</td><td>1024 × 768 px</td><td>4:3 or 3:2 landscape</td><td>Under 10 MB is safe</td><td>Host upload</td></tr>
+          <tr><td>Social ads (Facebook, Instagram)</td><td>1080 × 1080 or 1080 × 1350 px</td><td>600 px wide</td><td>1:1 or 4:5</td><td>Under 30 MB</td><td>Separate crop</td></tr>
+        </tbody>
+      </table></div>
+      <p>One practical consequence: a 3000 × 2000 px export is never wasted. Zillow scales it down to fit its 2048 × 1536 box, your MLS keeps the extra detail for zoom views, and you can still crop a square social version from the same master.</p>
+    </article>
+    <article class="guide-block">
+      <h2>Step-by-Step Export Settings in Lightroom, Photoshop, and Phones</h2>
+      <ul>
+        <li><strong>Lightroom Classic:</strong> File → Export → Image Sizing → Resize to Fit: Long Edge 3000 px (or Width &amp; Height 2048 × 1536 for Zillow-only), Resolution 72 ppi, Color Space sRGB, Quality 82. Turn on "Sharpen for Screen, Standard".</li>
+        <li><strong>Photoshop:</strong> Image → Image Size, set Width to 3000 px with Resample "Bicubic Sharper (reduction)". Then File → Export → Export As, JPG, Quality 8 of 12, and check "Convert to sRGB".</li>
+        <li><strong>iPhone and Android:</strong> shoot in the native 4:3 mode at full resolution (12 MP or higher already exceeds 2048 px). Turn off Live Photos and HEIC for MLS uploads, or export as "Most Compatible" JPEG, because many MLS systems still reject HEIC files.</li>
+        <li><strong>Drone exteriors:</strong> most drones save 4:3 at 4000 px or wider. Downsize to 3000 px wide rather than uploading 20 MB originals that slow down MLS processing.</li>
+      </ul>
+      <p>After exporting, drag two or three files into the <a href="../">spec checker</a>. If any show LOW RES, the source was probably cropped too tightly or exported from a phone screenshot instead of the original.</p>
+    </article>
+    <article class="guide-block">
+      <h2>Fixing Photos That Fail the Size Check</h2>
+      <p>Undersized photos are the most common problem with seller-supplied or older listing images. A 1280 × 960 px phone photo from five years ago uploads fine but looks soft once Zillow stretches it on a large monitor. You have three options, in order of preference:</p>
+      <ul>
+        <li><strong>Re-export from the original:</strong> check whether the photographer or seller still has the full-resolution file. Email and messaging apps often compress photos down to 1600 px or less.</li>
+        <li><strong>AI upscaling:</strong> when no original exists, run the photo through an <a href="https://daytoduskai.com/real-estate-photo-enhancer?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-fix-lowres-enhancer">AI real estate photo enhancer that upscales low-resolution listing photos</a> to 2048 px while correcting exposure and white balance in the same pass.</li>
+        <li><strong>Reshoot:</strong> for the cover photo, a fresh capture always beats an upscale. Shoot at mid-morning or late afternoon and convert to twilight afterwards if you need a dusk cover.</li>
+      </ul>
+    </article>
+    <article class="guide-block">
+      <h2>Aspect Ratio, Orientation, and Cover Photo Cropping</h2>
+      <p>Search result cards on every major portal are landscape. A vertical cover photo is center-cropped to fit, which usually cuts off the roofline and the front door. Keep photo #1 horizontal in 4:3 or 3:2. Vertical frames are fine deeper in the gallery for narrow spaces such as staircases, powder rooms, and tall entryways, but never as the cover.</p>
+      <p>Stick to one aspect ratio across the full gallery. Mixing 4:3 phone shots with 3:2 DSLR shots creates letterbox bars in some MLS slideshows. If you must mix sources, crop everything to the ratio of your cover photo before export.</p>
+    </article>
+    <article class="guide-block">
+      <h2>Color Profile, Compression, and Metadata</h2>
+      <p>Always convert to sRGB before export. Adobe RGB and Display P3 files look dull and desaturated in browsers that ignore embedded profiles, and Zillow does not support LAB color at all. Keep JPEG quality between 80 and 85: below 75 you will see blocky banding in skies and on painted walls, and above 90 file sizes balloon with no visible gain.</p>
+      <p>Strip GPS metadata from interior photos of occupied homes before upload. Some MLS systems remove it automatically, but files shared directly with buyers or posted on social media keep it.</p>
+    </article>
+    <article class="guide-block">
+      <h2>Spec-Ready Photos Deserve Better Content</h2>
+      <p>Once your files meet the technical spec, the next gains come from what is in the frame. A spec-compliant exterior can become a <a href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-next-day-to-dusk">day-to-dusk twilight cover photo</a> that stands out in search results. A sharp but empty living room can be furnished with <a href="https://daytoduskai.com/virtual-staging?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-next-virtual-staging">AI virtual staging for vacant rooms</a>, and a cluttered kitchen can be cleaned up with an <a href="https://daytoduskai.com/declutter-room?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-next-declutter">AI room declutter tool</a>. Every one of those edits keeps the original pixel dimensions, so the photos still pass this spec table afterwards.</p>
+      <p>Before you publish edited photos, read the <a href="../virtual-staging-ethics/">ethical AI photo editing standards</a> and your board's <a href="https://daytoduskai.com/blog/mls-virtual-twilight-disclosure-rules-2026?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-disclosure-rules">MLS virtual twilight disclosure rules for 2026</a>.</p>
+    </article></section>
     <section class="cta-banner">
       <div>
         <h2>Ready to Apply This to Real Listing Photos?</h2>
-        <p>Test our interactive calculator on <a href="../">MLS Photo Toolkit</a> or upload your property photo directly to <a href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit">DayToDuskAI real estate AI photo editor</a> (2 free credits on sign-up, zero subscription).</p>
+        <p>Photos under 2048 px? Upscale and enhance them on <a href="https://daytoduskai.com/real-estate-photo-enhancer?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-banner-text-enhancer">DayToDuskAI's AI real estate photo enhancer</a> (2 free credits on sign-up, no subscription), or check files first in the free <a href="../">MLS photo spec checker</a>.</p>
       </div>
-      <a class="cta-btn" href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit">Edit Listing Photos with AI on DayToDuskAI →</a>
+      <a class="cta-btn" href="https://daytoduskai.com/real-estate-photo-enhancer?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-banner-button">Upscale &amp; Enhance Listing Photos with AI →</a>
     </section>
     <section class="cluster-nav">
       <h2>Related Listing Photo Guides</h2>
@@ -158,7 +214,7 @@
   <footer>
     <div class="wrap foot-inner">
       <span>© 2026 MLS Photo Toolkit · Independent Real Estate Listing Photo Resource</span>
-      <span>Full neural photo editing: <a href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit">DayToDuskAI real estate AI photo editor</a> · <a href="https://daytoduskai.com/virtual-staging">MLS AI virtual staging studio</a></span>
+      <span>Full AI photo editing: <a href="https://daytoduskai.com/?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-footer-day-to-dusk">DayToDuskAI day-to-dusk editor</a> · <a href="https://daytoduskai.com/virtual-staging?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-footer-virtual-staging">AI virtual staging</a> · <a href="https://daytoduskai.com/real-estate-photo-enhancer?utm_source=satellite&amp;utm_medium=github-pages&amp;utm_campaign=real-estate-photo-toolkit&amp;utm_content=specs-footer-enhancer">AI photo enhancer</a></span>
     </div>
   </footer>
 </body>
